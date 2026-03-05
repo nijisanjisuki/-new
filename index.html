@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ハブのパル</title>
+<style>
+    body {
+        font-family: "Arial";
+        background-color: #ffeef5;
+        text-align: center;
+        padding: 30px;
+    }
+    #game {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        width: 60%;
+        margin: auto;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    button {
+        margin: 10px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background-color: #ff8fab;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #ff5d8f;
+    }
+</style>
+</head>
+<body>
+
+<h1>🌸 学園ほのぼのストーリー 🌸</h1>
+
+<div id="game">
+    <p id="text">あなたは転校生。クラスにかわいい女の子がいます。どうする？</p>
+    <div id="choices">
+        <button onclick="choice1()">あいさつする</button>
+        <button onclick="choice2()">何もしない</button>
+    </div>
+</div>
+
+<script>
+let affection = 0;
+
+function choice1() {
+    affection += 1;
+    document.getElementById("text").innerHTML =
+        "「こんにちは！」と声をかけた。彼女は笑顔で「こんにちは！」と返してくれた。";
+    nextStage();
+}
+
+function choice2() {
+    document.getElementById("text").innerHTML =
+        "話しかけられなかった…でも次のチャンスがあるかも？";
+    nextStage();
+}
+
+function nextStage() {
+    document.getElementById("choices").innerHTML =
+        '<button onclick="choice3()">勉強を教える</button>' +
+        '<button onclick="choice4()">一緒に帰る？と聞く</button>';
+}
+
+function choice3() {
+    affection += 2;
+    ending();
+}
+
+function choice4() {
+    affection += 1;
+    ending();
+}
+
+function ending() {
+    if (affection >= 3) {
+        document.getElementById("text").innerHTML =
+            "✨エンディング✨ たくさん話して、仲良しの友達になれた！";
+    } else {
+        document.getElementById("text").innerHTML =
+            "🌱エンディング🌱 まだ距離はあるけど、これから仲良くなれそう！";
+    }
+    document.getElementById("choices").innerHTML =
+        '<button onclick="location.reload()">もう一度遊ぶ</button>';
+}
+</script>
+
+</body>
+</html>
